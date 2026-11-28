@@ -1,0 +1,20 @@
+# Local override: run self-built images that include the Persian (fa) locale
+# and make Persian the default language.
+# Docker Compose loads this file automatically next to docker-compose.yml.
+# When combining with a mode overlay, list it explicitly:
+#   docker compose -f docker-compose.yml -f docker-compose.override.yml -f docker-compose.mode-<mode>.yml up -d --wait
+#
+# Build the images from the repository root first:
+#   pnpm nx run @zitadel/api:pack     # -> zitadel/zitadel:local
+#   pnpm nx run @zitadel/login:pack   # -> zitadel/zitadel-login:local
+services:
+  zitadel-api:
+    image: ${ZITADEL_IMAGE:-zitadel/zitadel:local}
+    environment:
+      # Default language of the first instance (applied only when it is created).
+      ZITADEL_FIRSTINSTANCE_DEFAULTLANGUAGE: ${ZITADEL_DEFAULT_LANGUAGE:-fa}
+      # Default language of instances created later.
+      ZITADEL_DEFAULTINSTANCE_DEFAULTLANGUAGE: ${ZITADEL_DEFAULT_LANGUAGE:-fa}
+
+  zitadel-login:
+    image: ${ZITADEL_LOGIN_IMAGE:-zitadel/zitadel-login:local}
